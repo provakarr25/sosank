@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOSANK - Find Skilled Workers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- ১. নেভিগেশন বার -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-blue-600 tracking-tight">SOSANK</a>
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-blue-600">Home</a>
+                <a href="signup.html" class="bg-blue-600 text-white text-xs sm:text-sm px-3.5 py-2 rounded-lg font-bold hover:bg-blue-700 transition">Join as Worker</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ২. সার্চ ও ফিল্টার সেকশন -->
+    <section class="bg-blue-600 text-white py-8 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-2xl md:text-3xl font-extrabold mb-2">Find Verified Workers Near You</h1>
+            <p class="text-blue-100 text-sm mb-5">Call skilled professionals directly with zero middleman charges.</p>
+
+            <!-- লাইভ ফিল্টার ইনপুট -->
+            <div class="bg-white p-2.5 rounded-xl shadow-md flex flex-col sm:flex-row gap-2">
+                <select id="categoryFilter" class="px-3 py-2.5 text-gray-800 text-sm rounded-lg border border-gray-200 focus:outline-blue-600 bg-white">
+                    <option value="All">All Categories</option>
+                    <option value="Electrician">⚡ Electrician</option>
+                    <option value="Plumber">🔧 Plumber</option>
+                    <option value="Driver">🚗 Driver</option>
+                    <option value="Mechanic">🛠️ Mechanic</option>
+                    <option value="Carpenter">🪚 Carpenter</option>
+                    <option value="Welder">🔥 Welder</option>
+                </select>
+
+                <input 
+                    type="text" 
+                    id="locationInput" 
+                    placeholder="Search by City or Area (e.g. Alipurduar, Siliguri, Kolkata)" 
+                    class="flex-1 px-3 py-2.5 text-gray-800 text-sm rounded-lg border border-gray-200 focus:outline-blue-600"
+                >
+
+                <button onclick="filterWorkers()" class="bg-blue-600 text-white font-bold px-6 py-2.5 rounded-lg hover:bg-blue-700 transition text-sm">
+                    Filter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ৩. ওয়ার্কারদের প্রোফাইল কার্ড গ্রিড -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-5">
+            <h2 class="text-lg font-bold text-gray-800">Available Professionals</h2>
+            <span id="resultCount" class="text-xs font-semibold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Showing 6 workers</span>
+        </div>
+
+        <!-- এখানে জাভাস্ক্রিপ্টের মাধ্যমে কার্ডগুলো লোড হবে -->
+        <div id="workersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- কোনো রেজাল্ট না পাওয়া গেলে -->
+        <div id="noResults" class="hidden text-center py-12 bg-white rounded-xl border border-gray-200">
+            <p class="text-gray-500 font-medium mb-2">No workers found matching your search.</p>
+            <button onclick="resetFilters()" class="text-blue-600 text-sm font-bold hover:underline">Show All Workers</button>
+        </div>
+    </main>
+
+    <!-- ৪. ফুটার -->
+    <footer class="bg-gray-900 text-gray-400 py-6 px-4 text-center text-xs mt-10">
+        <p>&copy; 2026 SOSANK. Connecting Skilled Workers & Owners.</p>
+    </footer>
+
+    <!-- JavaScript: ডাইনামিক ওয়ার্কার ডেটা ও লাইভ ফিল্টার -->
+    <script>
+        // নমুনা ওয়ার্কার ডেটা (পরবর্তীতে Firebase ডাটাবেস থেকে আসবে)
+        const workersData = [
+            {
+                name: "Ramesh Barman",
+                skill: "Electrician",
+                area: "Checkpost, Alipurduar",
+                experience: "6 Years Exp.",
+                rating: "4.9",
+                reviews: 42,
+                rate: "₹300 / visit",
+                phone: "+919876543210",
+                verified: true,
+                available: true
+            },
+            {
+                name: "Suman Das",
+                skill: "Driver",
+                area: "Siliguri, West Bengal",
+                experience: "8 Years Exp.",
+                rating: "4.8",
+                reviews: 65,
+                rate: "₹800 / day",
+                phone: "+919876543211",
+                verified: true,
+                available: true
+            },
+            {
+                name: "Bikash Roy",
+                skill: "Plumber",
+                area: "New Town, Alipurduar",
+                experience: "5 Years Exp.",
+                rating: "4.7",
+                reviews: 29,
+                rate: "₹250 / visit",
+                phone: "+919876543212",
+                verified: true,
+                available: true
+            },
+            {
+                name: "Arjun Sharma",
+                skill: "Mechanic",
+                area: "Birpara, Alipurduar",
+                experience: "7 Years Exp.",
+                rating: "4.9",
+                reviews: 51,
+                rate: "₹350 / visit",
+                phone: "+919876543213",
+                verified: true,
+                available: false
+            },
+            {
+                name: "Tapas Debnath",
+                skill: "Welder",
+                area: "Jalpaiguri Town",
+                experience: "10 Years Exp.",
+                rating: "4.8",
+                reviews: 38,
+                rate: "₹700 / day",
+                phone: "+919876543214",
+                verified: true,
+                available: true
+            },
+            {
+                name: "Manoj Saha",
+                skill: "Carpenter",
+                area: "Cooch Behar",
+                experience: "4 Years Exp.",
+                rating: "4.6",
+                reviews: 19,
+                rate: "₹650 / day",
+                phone: "+919876543215",
+                verified: false,
+                available: true
+            }
+        ];
+
+        const workersGrid = document.getElementById("workersGrid");
+        const resultCount = document.getElementById("resultCount");
+        const noResults = document.getElementById("noResults");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const locationInput = document.getElementById("locationInput");
+
+        // কার্ড রেন্ডার ফাংশন
+        function renderWorkers(list) {
+            workersGrid.innerHTML = "";
+            resultCount.innerText = `Showing ${list.length} worker${list.length !== 1 ? 's' : ''}`;
+
+            if (list.length === 0) {
+                noResults.classList.remove("hidden");
+                return;
+            } else {
+                noResults.classList.add("hidden");
+            }
+
+            list.forEach(worker => {
+                const initials = worker.name.split(" ").map(n => n[0]).join("");
+                const card = `
+                    <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <!-- উপরের অংশ: প্রোফাইল ছবি/ইনিশিয়াল, নাম ও রেটিং -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-extrabold flex items-center justify-center text-lg shrink-0">
+                                        ${initials}
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <h3 class="font-bold text-gray-900 text-base">${worker.name}</h3>
+                                            ${worker.verified ? '<span title="ID Verified" class="bg-green-100 text-green-700 text-[10px] font-bold px-1.5 py-0.5 rounded">✓ Verified</span>' : ''}
+                                        </div>
+                                        <span class="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded mt-1">
+                                            ${worker.skill}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="text-right shrink-0">
+                                    <div class="bg-amber-50 text-amber-600 font-bold text-xs px-2 py-1 rounded-lg border border-amber-200">
+                                        ★ ${worker.rating}
+                                    </div>
+                                    <span class="text-[10px] text-gray-400">(${worker.reviews})</span>
+                                </div>
+                            </div>
+
+                            <!-- মাঝের অংশ: এলাকা, অভিজ্ঞতা ও চার্জ -->
+                            <div class="mt-4 pt-3 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">📍 Location:</span>
+                                    <span class="font-medium text-gray-800">${worker.area}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">💼 Experience:</span>
+                                    <span class="font-medium text-gray-800">${worker.experience}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">💰 Starting Charge:</span>
+                                    <span class="font-bold text-green-700">${worker.rate}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- নিচের অংশ: সরাসরি কল বাটন -->
+                        <div class="mt-5 flex gap-2">
+                            <a href="tel:${worker.phone}" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm text-center transition flex items-center justify-center gap-1.5 shadow-sm">
+                                📞 Call Now
+                            </a>
+                            <a href="https://wa.me/${worker.phone.replace('+', '')}?text=Hi%20${encodeURIComponent(worker.name)},%20I%20found%20your%20profile%20on%20SOSANK." target="_blank" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2.5 px-3 rounded-lg text-sm text-center transition" title="Message on WhatsApp">
+                                💬
+                            </a>
+                        </div>
+                    </div>
+                `;
+                workersGrid.innerHTML += card;
+            });
+        }
+
+        // ফিল্টার ফাংশন
+        function filterWorkers() {
+            const selectedCat = categoryFilter.value.toLowerCase();
+            const searchLoc = locationInput.value.toLowerCase().trim();
+
+            const filtered = workersData.filter(w => {
+                const matchCat = selectedCat === "all" || w.skill.toLowerCase().includes(selectedCat);
+                const matchLoc = searchLoc === "" || w.area.toLowerCase().includes(searchLoc) || w.skill.toLowerCase().includes(searchLoc);
+                return matchCat && matchLoc;
+            });
+
+            renderWorkers(filtered);
+        }
+
+        function resetFilters() {
+            categoryFilter.value = "All";
+            locationInput.value = "";
+            renderWorkers(workersData);
+        }
+
+        // টাইপ করার সাথে সাথে লাইভ ফিল্টার
+        categoryFilter.addEventListener("change", filterWorkers);
+        locationInput.addEventListener("input", filterWorkers);
+
+        // হোমপেজ (index.html) থেকে আসা URL প্যারামিটার চেক করা (যেমন: ?skill=Electrician&city=Alipurduar)
+        window.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const skillParam = params.get("skill");
+            const cityParam = params.get("city");
+
+            if (skillParam) {
+                for (let opt of categoryFilter.options) {
+                    if (opt.value.toLowerCase() === skillParam.toLowerCase()) {
+                        categoryFilter.value = opt.value;
+                        break;
+                    }
+                }
+            }
+            if (cityParam) {
+                locationInput.value = cityParam;
+            }
+            filterWorkers();
+        });
+    </script>
+        
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("service-worker.js")
+            .then(() => console.log("SOSANK App Ready!"))
+            .catch((err) => console.log("Service Worker Error:", err));
+        });
+      }
+    </script>
+</body>
+</html>
