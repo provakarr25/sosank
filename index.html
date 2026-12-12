@@ -6,12 +6,11 @@
     <title>SOSANK - Find Skilled Workers & Jobs</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
-
+    <meta name="theme-color" content="#2563eb">
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
 
-    <!-- ১. নেভিগেশন বার (Top Menu) -->
+    <!-- ১. নেভিগেশন বার -->
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="index.html" class="text-2xl font-extrabold text-blue-600 tracking-tight">SOSANK</a>
@@ -28,12 +27,12 @@
             <!-- মোবাইল অ্যাকশন বাটন -->
             <div class="flex md:hidden items-center space-x-3">
                 <a href="signin.html" class="text-sm font-semibold text-blue-600">Sign In</a>
-                <a href="signup.html" class="bg-blue-600 text-white text-xs px-3 py-2 rounded-lg font-bold shadow">Join Free</a>
+                <a href="signup.html" class="bg-blue-600 text-white text-xs px-3 py-2 rounded-lg font-bold shadow">Create Profile</a>
             </div>
         </div>
     </nav>
 
-    <!-- ২. হিরো সেকশন ও সার্চ বার (Hero & Search) -->
+    <!-- ২. হিরো সেকশন ও সার্চ বার -->
     <header class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-12 px-4">
         <div class="max-w-4xl mx-auto text-center">
             <span class="inline-block bg-blue-500/40 border border-blue-300/30 text-xs font-semibold px-3 py-1 rounded-full mb-4">
@@ -45,7 +44,8 @@
             <p class="text-blue-100 text-sm md:text-lg max-w-2xl mx-auto mb-8">
                 SOSANK connects verified electricians, plumbers, drivers, and skilled workers directly with owners across India.
             </p>
-<!-- সার্চ বার বক্স -->
+
+            <!-- সার্চ বার বক্স -->
             <form action="workers.html" method="GET" class="bg-white p-2 rounded-xl shadow-lg max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
                 <input 
                     type="text" 
@@ -76,7 +76,7 @@
         </div>
     </header>
 
-    <!-- ৩. পরিসংখ্যান কার্ড (Stats Cards) -->
+    <!-- ৩. পরিসংখ্যান কার্ড -->
     <section class="max-w-5xl mx-auto px-4 -mt-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
             <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100 text-center">
@@ -98,7 +98,7 @@
         </div>
     </section>
 
-    <!-- ৪. ওয়ার্কার ক্যাটাগরি (Worker Categories) -->
+    <!-- ৪. ওয়ার্কার ক্যাটাগরি -->
     <section id="categories" class="max-w-5xl mx-auto px-4 py-12">
         <div class="flex justify-between items-end mb-6">
             <div>
@@ -147,7 +147,7 @@
         </div>
     </section>
 
-    <!-- ৫. কীভাবে কাজ করে (How SOSANK Works) -->
+    <!-- ৫. কীভাবে কাজ করে -->
     <section id="how-it-works" class="bg-white py-12 px-4 border-t border-gray-100">
         <div class="max-w-5xl mx-auto">
             <h2 class="text-xl md:text-2xl font-bold text-center text-gray-800 mb-2">How SOSANK Works</h2>
@@ -175,7 +175,7 @@
         </div>
     </section>
 
-    <!-- ৬. ফুটার (Footer) -->
+    <!-- ৬. ফুটার ও অ্যাপ নির্মাতার নাম -->
     <footer class="bg-gray-900 text-gray-400 py-8 px-4 text-center text-xs">
         <div class="max-w-5xl mx-auto">
             <div class="text-white font-extrabold text-lg mb-2">SOSANK</div>
@@ -187,20 +187,22 @@
                 <span>•</span>
                 <a href="signup.html" class="hover:text-white">Register</a>
             </div>
-            <p>&copy; 2026 SOSANK. All rights reserved.</p>
+            <p class="mb-2">&copy; 2026 SOSANK. All rights reserved.</p>
+            <p class="text-gray-300 font-semibold text-xs pt-2 border-t border-gray-800 inline-block px-4">
+                Developed by <span class="text-blue-400">Provakar Roy</span>
+            </p>
         </div>
     </footer>
-        });
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js")
+                    .catch((err) => console.log("Service Worker Error:", err));
+            });
+        }
     </script>
 
-    <script>
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("service-worker.js")
-            .then(() => console.log("SOSANK App Ready!"))
-            .catch((err) => console.log("Service Worker Error:", err));
-        });
-      }
-    </script>
 </body>
 </html>
