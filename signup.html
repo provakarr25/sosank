@@ -12,7 +12,10 @@
     <nav class="bg-white shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="index.html" class="text-2xl font-extrabold text-blue-600">SOSANK</a>
-            <a href="workers.html" class="text-sm font-semibold text-blue-600 hover:underline">Find Workers</a>
+            <div class="space-x-4 text-sm font-semibold">
+                <a href="workers.html" class="text-gray-600 hover:text-blue-600">Find Workers</a>
+                <a href="signin.html" class="text-blue-600 hover:underline">Sign In</a>
+            </div>
         </div>
     </nav>
 
@@ -25,12 +28,17 @@
             <form id="signupForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
-                    <input type="text" id="name" required placeholder="e.g. Provakar Das" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <input type="text" id="name" required placeholder="e.g. Provakar Roy" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (WhatsApp / Call) *</label>
-                    <input type="tel" id="phone" required placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (Login ID) *</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 6294000530" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Create Password *</label>
+                    <input type="password" id="password" required minlength="4" placeholder="Create a 4 to 8 digit password" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
 
                 <div>
@@ -51,12 +59,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">City or Village / Pincode *</label>
-                    <input type="text" id="city" required placeholder="e.g. Kolkata or 700001" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <input type="text" id="city" required placeholder="e.g. Chaprarpar" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Experience (Years)</label>
-                    <input type="number" id="experience" placeholder="e.g. 3" min="0" max="50" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <input type="number" id="experience" placeholder="e.g. 5" min="0" max="50" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
 
                 <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 transition text-sm shadow">
@@ -65,13 +73,16 @@
             </form>
 
             <p id="statusMsg" class="text-center text-xs font-semibold mt-4 hidden"></p>
+            <p class="text-center text-xs text-gray-500 mt-5">
+                Already have a profile? <a href="signin.html" class="text-blue-600 font-bold hover:underline">Sign In here</a>
+            </p>
         </div>
     </main>
 
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBMAZ7QutGTi9J2oYmh7XZYY1N8Eb2z1O8",
@@ -93,29 +104,45 @@
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             submitBtn.disabled = true;
-            submitBtn.innerText = "Saving Profile...";
+            submitBtn.innerText = "Checking & Saving...";
 
-            const workerData = {
-                name: document.getElementById("name").value.trim(),
-                phone: document.getElementById("phone").value.trim(),
-                skill: document.getElementById("skill").value,
-                city: document.getElementById("city").value.trim(),
-                experience: document.getElementById("experience").value || "1",
-                createdAt: serverTimestamp()
-            };
+            const phoneVal = document.getElementById("phone").value.trim();
 
             try {
+                // একই নম্বরে আগে প্রোফাইল আছে কি না চেক করা
+                const q = query(collection(db, "workers"), where("phone", "==", phoneVal));
+                const existing = await getDocs(q);
+
+                if (!existing.empty) {
+                    statusMsg.className = "text-center text-xs font-bold text-amber-600 mt-4";
+                    statusMsg.innerText = "⚠️ This mobile number is already registered! Please Sign In.";
+                    statusMsg.classList.remove("hidden");
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Register Now";
+                    return;
+                }
+
+                const workerData = {
+                    name: document.getElementById("name").value.trim(),
+                    phone: phoneVal,
+                    password: document.getElementById("password").value.trim(),
+                    skill: document.getElementById("skill").value,
+                    city: document.getElementById("city").value.trim(),
+                    experience: document.getElementById("experience").value || "1",
+                    createdAt: serverTimestamp()
+                };
+
                 await addDoc(collection(db, "workers"), workerData);
                 statusMsg.className = "text-center text-sm font-bold text-green-600 mt-4";
-                statusMsg.innerText = "✅ Profile Created Successfully! Redirecting...";
+                statusMsg.innerText = "✅ Profile Created! Redirecting to Sign In...";
                 statusMsg.classList.remove("hidden");
                 setTimeout(() => {
-                    window.location.href = "workers.html";
+                    window.location.href = "signin.html";
                 }, 1500);
             } catch (error) {
                 console.error(error);
                 statusMsg.className = "text-center text-xs font-bold text-red-600 mt-4";
-                statusMsg.innerText = "❌ Error saving profile. Make sure Firestore Test Mode is enabled.";
+                statusMsg.innerText = "❌ Error saving profile. Please try again.";
                 statusMsg.classList.remove("hidden");
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Register Now";
