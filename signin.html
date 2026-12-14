@@ -96,7 +96,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, where, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, query, where, doc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBMAZ7QutGTi9J2oYmh7XZYY1N8Eb2z1O8",
@@ -117,7 +117,24 @@
         const loginMsg = document.getElementById("loginMsg");
         const loginBtn = document.getElementById("loginBtn");
 
-        let currentDocId = null;
+        let currentDocId = localStorage.getItem("sosank_user_id");
+
+        // আগে থেকে লগইন করা থাকলে সরাসরি ড্যাশবোর্ড লোড করা
+        async function checkSavedLogin() {
+            if (currentDocId) {
+                try {
+                    const snap = await getDoc(doc(db, "workers", currentDocId));
+                    if (snap.exists()) {
+                        showDashboard(snap.data());
+                    } else {
+                        localStorage.removeItem("sosank_user_id");
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+        }
+        checkSavedLogin();
 
         // লগইন সাবমিট
         signinForm.addEventListener("submit", async (e) => {
@@ -158,7 +175,7 @@
                     return;
                 }
 
-                // ড্যাশবোর্ড দেখানো
+                localStorage.setItem("sosank_user_id", currentDocId);
                 showDashboard(matchedUser);
 
             } catch (err) {
@@ -209,6 +226,7 @@
         document.getElementById("deleteBtn").addEventListener("click", async () => {
             if (confirm("Are you sure you want to permanently delete your profile?")) {
                 await deleteDoc(doc(db, "workers", currentDocId));
+                localStorage.removeItem("sosank_user_id");
                 alert("Profile deleted.");
                 window.location.href = "index.html";
             }
@@ -216,6 +234,7 @@
 
         // লগআউট
         document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("sosank_user_id");
             window.location.reload();
         });
     </script>
