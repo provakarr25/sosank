@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Profile & Post Job - SOSANK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <!-- নেভিগেশন -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-blue-600">SOSANK</a>
+            <div class="space-x-4 text-sm font-semibold">
+                <a href="jobs.html" class="text-gray-600 hover:text-blue-600">Live Jobs</a>
+                <a href="workers.html" class="text-blue-600 hover:underline">Find Workers</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-md mx-auto w-full px-4 py-8">
+
+        <!-- ১. মালিকদের রেজিস্ট্রেশন ও লগইন বক্স -->
+        <div id="authSection" class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+            <div class="flex border-b border-gray-200 mb-5">
+                <button id="tabSignup" class="flex-1 py-2.5 text-sm font-extrabold text-blue-600 border-b-2 border-blue-600">New Employer</button>
+                <button id="tabLogin" class="flex-1 py-2.5 text-sm font-bold text-gray-400">Employer Sign In</button>
+            </div>
+
+            <!-- মালিক সাইন-আপ ফর্ম -->
+            <form id="empSignupForm" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Owner / Contact Name *</label>
+                    <input type="text" id="empName" required placeholder="e.g. Rajesh Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Business / Shop / Site Name *</label>
+                    <input type="text" id="empCompany" required placeholder="e.g. Sharma Garage / Home Construction" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (WhatsApp / Call) *</label>
+                    <input type="tel" id="empPhone" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Create Password *</label>
+                    <input type="password" id="empPass" required minlength="4" placeholder="Create password" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">City / Village / Pincode *</label>
+                    <input type="text" id="empCity" required placeholder="e.g. Chaprarpar / Kolkata" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <button type="submit" id="empSignupBtn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 text-sm shadow">
+                    Create Employer Profile
+                </button>
+            </form>
+
+            <!-- মালিক লগইন ফর্ম -->
+            <form id="empLoginForm" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Registered Mobile Number *</label>
+                    <input type="tel" id="loginPhone" required placeholder="Enter mobile number" class="w-full px-3.5 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Password *</label>
+                    <input type="password" id="loginPass" required placeholder="Enter password" class="w-full px-3.5 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <button type="submit" id="empLoginBtn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 text-sm shadow">
+                    Sign In as Employer
+                </button>
+            </form>
+
+            <p id="authMsg" class="text-center text-xs font-bold mt-4 hidden"></p>
+        </div>
+
+        <!-- ২. লগইন করার পর মালিকের ড্যাশবোর্ড ও কাজের পোস্ট ফর্ম -->
+        <div id="empDashboard" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-0.5 rounded-full">Employer Account</span>
+                    <h2 id="dashCompany" class="text-lg font-extrabold text-gray-800 mt-1">Company Name</h2>
+                    <p id="dashOwner" class="text-xs text-gray-500">Owner • Mobile</p>
+                </div>
+                <button id="empLogoutBtn" class="text-xs font-bold text-red-600 border border-red-200 px-3 py-1.5 rounded-lg">Logout</button>
+            </div>
+
+            <!-- নতুন কাজের পোস্ট ফর্ম -->
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                <h3 class="text-base font-extrabold text-gray-800 mb-1">+ Post a New Work / Job</h3>
+                <p class="text-xs text-gray-500 mb-4">Workers will see your post and call you directly</p>
+
+                <form id="postJobForm" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Which Worker Do You Need? *</label>
+                        <select id="jobSkill" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm bg-white">
+                            <option value="">Select skill needed...</option>
+                            <option value="Mechanic">Mechanic</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Driver">Driver</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="Mason / Rajmistri">Mason / Rajmistri</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Welder">Welder</option>
+                            <option value="Painter">Painter</option>
+                            <option value="Helper / Labour">Helper / Labour</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Salary / Daily Wage (₹) *</label>
+                        <input type="text" id="jobPay" required placeholder="e.g. ₹600/day or ₹15,000/month" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Work Details *</label>
+                        <textarea id="jobDesc" rows="2" required placeholder="e.g. Need 2 experienced mechanics urgently for garage work." class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm"></textarea>
+                    </div>
+                    <button type="submit" id="postJobBtn" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 text-sm shadow">
+                        Publish Job Now
+                    </button>
+                </form>
+                <p id="jobPostMsg" class="text-center text-xs font-bold text-green-600 mt-3 hidden"></p>
+            </div>
+
+            <!-- নিজের পোস্ট করা কাজগুলো দেখা ও ডিলিট করা -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                <h4 class="text-sm font-extrabold text-gray-800 mb-3">My Active Job Posts</h4>
+                <div id="myJobsList" class="space-y-3 text-xs text-gray-500">Loading your jobs...</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, doc, getDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMAZ7QutGTi9J2oYmh7XZYY1N8Eb2z1O8",
+            authDomain: "sosank-d2107.firebaseapp.com",
+            projectId: "sosank-d2107",
+            storageBucket: "sosank-d2107.firebasestorage.app",
+            messagingSenderId: "789871788371",
+            appId: "1:789871788371:web:66220cf046d3697311a1a6",
+            measurementId: "G-HQQ4C1RYT1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ট্যাব পরিবর্তন
+        const tabSignup = document.getElementById("tabSignup");
+        const tabLogin = document.getElementById("tabLogin");
+        const empSignupForm = document.getElementById("empSignupForm");
+        const empLoginForm = document.getElementById("empLoginForm");
+        const authMsg = document.getElementById("authMsg");
+
+        tabSignup.onclick = () => {
+            tabSignup.className = "flex-1 py-2.5 text-sm font-extrabold text-blue-600 border-b-2 border-blue-600";
+            tabLogin.className = "flex-1 py-2.5 text-sm font-bold text-gray-400";
+            empSignupForm.classList.remove("hidden");
+            empLoginForm.classList.add("hidden");
+            authMsg.classList.add("hidden");
+        };
+
+        tabLogin.onclick = () => {
+            tabLogin.className = "flex-1 py-2.5 text-sm font-extrabold text-blue-600 border-b-2 border-blue-600";
+            tabSignup.className = "flex-1 py-2.5 text-sm font-bold text-gray-400";
+            empLoginForm.classList.remove("hidden");
+            empSignupForm.classList.add("hidden");
+            authMsg.classList.add("hidden");
+        };
+
+        let currentEmpId = localStorage.getItem("sosank_emp_id");
+        let currentEmpData = null;
+
+        async function checkEmpSession() {
+            if (currentEmpId) {
+                const snap = await getDoc(doc(db, "employers", currentEmpId));
+                if (snap.exists()) {
+                    currentEmpData = snap.data();
+                    showEmpDashboard();
+                } else {
+                    localStorage.removeItem("sosank_emp_id");
+                }
+            }
+        }
+        checkEmpSession();
+
+        // মালিক সাইন-আপ
+        empSignupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("empSignupBtn");
+            btn.disabled = true;
+            btn.innerText = "Creating Profile...";
+
+            const phone = document.getElementById("empPhone").value.trim();
+            const q = query(collection(db, "employers"), where("phone", "==", phone));
+            const exists = await getDocs(q);
+
+            if (!exists.empty) {
+                authMsg.className = "text-center text-xs font-bold text-amber-600 mt-4";
+                authMsg.innerText = "⚠️ Mobile already registered! Switch to Sign In tab.";
+                authMsg.classList.remove("hidden");
+                btn.disabled = false;
+                btn.innerText = "Create Employer Profile";
+                return;
+            }
+
+            const empObj = {
+                name: document.getElementById("empName").value.trim(),
+                company: document.getElementById("empCompany").value.trim(),
+                phone: phone,
+                password: document.getElementById("empPass").value.trim(),
+                city: document.getElementById("empCity").value.trim(),
+                createdAt: serverTimestamp()
+            };
+
+            const docRef = await addDoc(collection(db, "employers"), empObj);
+            currentEmpId = docRef.id;
+            currentEmpData = empObj;
+            localStorage.setItem("sosank_emp_id", currentEmpId);
+            showEmpDashboard();
+        });
+
+        // মালিক লগইন
+        empLoginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("empLoginBtn");
+            btn.disabled = true;
+            btn.innerText = "Signing In...";
+
+            const phone = document.getElementById("loginPhone").value.trim();
+            const pass = document.getElementById("loginPass").value.trim();
+
+            const q = query(collection(db, "employers"), where("phone", "==", phone));
+            const snap = await getDocs(q);
+
+            let found = false;
+            snap.forEach(d => {
+                if (d.data().password === pass) {
+                    currentEmpId = d.id;
+                    currentEmpData = d.data();
+                    found = true;
+                }
+            });
+
+            if (!found) {
+                authMsg.className = "text-center text-xs font-bold text-red-600 mt-4";
+                authMsg.innerText = "❌ Invalid mobile number or password.";
+                authMsg.classList.remove("hidden");
+                btn.disabled = false;
+                btn.innerText = "Sign In as Employer";
+                return;
+            }
+
+            localStorage.setItem("sosank_emp_id", currentEmpId);
+            showEmpDashboard();
+        });
+
+        function showEmpDashboard() {
+            document.getElementById("authSection").classList.add("hidden");
+            document.getElementById("empDashboard").classList.remove("hidden");
+            document.getElementById("dashCompany").innerText = currentEmpData.company;
+            document.getElementById("dashOwner").innerText = `${currentEmpData.name} • ${currentEmpData.phone} (${currentEmpData.city})`;
+            loadMyJobs();
+        }
+
+        // নতুন কাজ পোস্ট করা
+        document.getElementById("postJobForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("postJobBtn");
+            btn.disabled = true;
+            btn.innerText = "Publishing...";
+
+            await addDoc(collection(db, "jobs"), {
+                employerId: currentEmpId,
+                company: currentEmpData.company,
+                ownerName: currentEmpData.name,
+                phone: currentEmpData.phone,
+                city: currentEmpData.city,
+                skill: document.getElementById("jobSkill").value,
+                pay: document.getElementById("jobPay").value.trim(),
+                description: document.getElementById("jobDesc").value.trim(),
+                createdAt: serverTimestamp()
+            });
+
+            document.getElementById("postJobForm").reset();
+            const msg = document.getElementById("jobPostMsg");
+            msg.innerText = "✅ Job Published! Workers can now see and call you.";
+            msg.classList.remove("hidden");
+            btn.disabled = false;
+            btn.innerText = "Publish Job Now";
+            loadMyJobs();
+        });
+
+        // মালিকের নিজের কাজগুলো লোড ও ডিলিট
+        async function loadMyJobs() {
+            const list = document.getElementById("myJobsList");
+            const q = query(collection(db, "jobs"), where("employerId", "==", currentEmpId));
+            const snap = await getDocs(q);
+            if (snap.empty) {
+                list.innerHTML = "<p>No jobs posted yet.</p>";
+                return;
+            }
+            list.innerHTML = "";
+            snap.forEach(d => {
+                const j = d.data();
+                list.innerHTML += `
+                    <div class="p-3 border border-gray-100 rounded-lg bg-gray-50 flex justify-between items-center">
+                        <div>
+                            <div class="font-bold text-gray-800">${j.skill} Needed (${j.pay})</div>
+                            <div class="text-gray-500">${j.description}</div>
+                        </div>
+                        <button onclick="deleteMyJob('${d.id}')" class="text-red-500 font-bold ml-2">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        window.deleteMyJob = async (jobId) => {
+            if (confirm("Delete this job post?")) {
+                await deleteDoc(doc(db, "jobs", jobId));
+                loadMyJobs();
+            }
+        };
+
+        document.getElementById("empLogoutBtn").onclick = () => {
+            localStorage.removeItem("sosank_emp_id");
+            window.location.reload();
+        };
+    </script>
+
+</body>
+</html>
