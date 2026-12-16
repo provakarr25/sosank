@@ -8,7 +8,6 @@
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
 
-    <!-- নেভিগেশন -->
     <nav class="bg-white shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="index.html" class="text-2xl font-extrabold text-blue-600">SOSANK</a>
@@ -20,83 +19,59 @@
     </nav>
 
     <main class="flex-1 flex items-center justify-center px-4 py-10">
-        
-        <!-- ১. লগইন বক্স -->
         <div id="loginBox" class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100 w-full max-w-md">
-            <h1 class="text-2xl font-extrabold text-gray-800 mb-1">Welcome Back</h1>
-            <p class="text-xs text-gray-500 mb-6">Sign in with your mobile number & password</p>
+            <h1 class="text-2xl font-extrabold text-gray-800 mb-1">Worker Sign In</h1>
+            <p class="text-xs text-gray-500 mb-6">Sign in with your verified email & password</p>
 
             <form id="signinForm" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number *</label>
-                    <input type="tel" id="loginPhone" required placeholder="e.g. 1234567890" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Email Address *</label>
+                    <input type="email" id="loginEmail" required placeholder="e.g. name@gmail.com" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Password *</label>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-xs font-bold text-gray-700">Password *</label>
+                        <button type="button" id="forgotBtn" class="text-xs font-bold text-blue-600 hover:underline">Forgot Password?</button>
+                    </div>
                     <input type="password" id="loginPassword" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
-                <button type="submit" id="loginBtn" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 transition text-sm shadow">
-                    Sign In
-                </button>
+                <button type="submit" id="loginBtn" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 transition text-sm shadow">Sign In</button>
             </form>
 
-            <p id="loginMsg" class="text-center text-xs font-bold text-red-600 mt-4 hidden"></p>
-
-            <p class="text-center text-xs text-gray-500 mt-6">
-                Don't have a profile yet? <a href="signup.html" class="text-blue-600 font-bold hover:underline">Create Free Profile</a>
-            </p>
+            <div id="loginMsg" class="hidden mt-4 p-3 rounded-lg text-xs font-bold text-center"></div>
+            <p class="text-center text-xs text-gray-500 mt-6">Don't have a profile yet? <a href="signup.html" class="text-blue-600 font-bold hover:underline">Create Free Profile</a></p>
         </div>
 
-        <!-- ২. লগইন করার পর ইউজারের নিজের ড্যাশবোর্ড -->
         <div id="dashboardBox" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100 w-full max-w-md">
             <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-5">
                 <div>
-                    <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-0.5 rounded-full">● Active Profile</span>
+                    <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-0.5 rounded-full">✓ Email Verified</span>
                     <h2 id="dashName" class="text-xl font-extrabold text-gray-800 mt-1">Worker Name</h2>
-                    <p id="dashPhone" class="text-xs text-gray-500">Mobile: 0000000000</p>
+                    <p id="dashEmail" class="text-xs text-gray-500">email@gmail.com</p>
                 </div>
-                <button id="logoutBtn" class="text-xs font-bold text-red-600 border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50">
-                    Logout
-                </button>
+                <button id="logoutBtn" class="text-xs font-bold text-red-600 border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50">Logout</button>
             </div>
 
             <form id="updateForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Your Work / Skill</label>
-                    <input type="text" id="dashSkill" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">City or Village / Pincode</label>
-                    <input type="text" id="dashCity" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Experience (Years)</label>
-                    <input type="number" id="dashExp" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
-                </div>
-
-                <button type="submit" id="updateBtn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition text-sm shadow">
-                    Save Changes
-                </button>
+                <div><label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (Public Call)</label><input type="tel" id="dashPhone" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm"></div>
+                <div><label class="block text-xs font-bold text-gray-700 mb-1">Your Work / Skill</label><input type="text" id="dashSkill" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm"></div>
+                <div><label class="block text-xs font-bold text-gray-700 mb-1">City or Village / Pincode</label><input type="text" id="dashCity" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm"></div>
+                <div><label class="block text-xs font-bold text-gray-700 mb-1">Experience (Years)</label><input type="number" id="dashExp" required class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm"></div>
+                <button type="submit" id="updateBtn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition text-sm shadow">Save Changes</button>
             </form>
 
             <p id="dashMsg" class="text-center text-xs font-bold text-green-600 mt-3 hidden"></p>
-
             <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
                 <a href="workers.html" class="text-xs font-bold text-blue-600 hover:underline">View Public List &rarr;</a>
                 <button type="button" id="deleteBtn" class="text-xs font-semibold text-gray-400 hover:text-red-600">Delete My Profile</button>
             </div>
         </div>
-
     </main>
 
-    <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, where, doc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBMAZ7QutGTi9J2oYmh7XZYY1N8Eb2z1O8",
@@ -109,6 +84,7 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
 
         const loginBox = document.getElementById("loginBox");
@@ -116,74 +92,66 @@
         const signinForm = document.getElementById("signinForm");
         const loginMsg = document.getElementById("loginMsg");
         const loginBtn = document.getElementById("loginBtn");
+        let currentUser = null;
 
-        let currentDocId = localStorage.getItem("sosank_user_id");
-
-        // আগে থেকে লগইন করা থাকলে সরাসরি ড্যাশবোর্ড লোড করা
-        async function checkSavedLogin() {
-            if (currentDocId) {
-                try {
-                    const snap = await getDoc(doc(db, "workers", currentDocId));
-                    if (snap.exists()) {
-                        showDashboard(snap.data());
-                    } else {
-                        localStorage.removeItem("sosank_user_id");
-                    }
-                } catch (e) {
-                    console.error(e);
+        onAuthStateChanged(auth, async (user) => {
+            if (user && user.emailVerified) {
+                currentUser = user;
+                const snap = await getDoc(doc(db, "workers", user.uid));
+                if (snap.exists()) {
+                    localStorage.setItem("sosank_user_id", user.uid);
+                    showDashboard(snap.data());
                 }
             }
-        }
-        checkSavedLogin();
+        });
 
-        // লগইন সাবমিট
         signinForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             loginBtn.disabled = true;
-            loginBtn.innerText = "Signing In...";
+            loginBtn.innerText = "Checking Verification...";
             loginMsg.classList.add("hidden");
 
-            const phone = document.getElementById("loginPhone").value.trim();
+            const email = document.getElementById("loginEmail").value.trim();
             const password = document.getElementById("loginPassword").value.trim();
 
             try {
-                const q = query(collection(db, "workers"), where("phone", "==", phone));
-                const snapshot = await getDocs(q);
-
-                if (snapshot.empty) {
-                    loginMsg.innerText = "❌ No profile found with this mobile number.";
+                const userCred = await signInWithEmailAndPassword(auth, email, password);
+                if (!userCred.user.emailVerified) {
+                    await sendEmailVerification(userCred.user);
+                    await signOut(auth);
+                    loginMsg.className = "mt-4 p-3 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold";
+                    loginMsg.innerText = "⚠️ Email not verified yet! A new verification link has been sent to your email.";
                     loginMsg.classList.remove("hidden");
                     loginBtn.disabled = false;
                     loginBtn.innerText = "Sign In";
                     return;
                 }
-
-                let matchedUser = null;
-                snapshot.forEach((d) => {
-                    const data = d.data();
-                    if (data.password === password) {
-                        currentDocId = d.id;
-                        matchedUser = data;
-                    }
-                });
-
-                if (!matchedUser) {
-                    loginMsg.innerText = "❌ Wrong password! Please try again.";
-                    loginMsg.classList.remove("hidden");
-                    loginBtn.disabled = false;
-                    loginBtn.innerText = "Sign In";
-                    return;
-                }
-
-                localStorage.setItem("sosank_user_id", currentDocId);
-                showDashboard(matchedUser);
-
             } catch (err) {
-                console.error(err);
-                loginMsg.innerText = "❌ Error signing in. Check your internet connection.";
+                loginMsg.className = "mt-4 p-3 rounded-lg bg-red-50 text-red-700 text-xs font-bold";
+                loginMsg.innerText = "❌ Invalid email or password.";
                 loginMsg.classList.remove("hidden");
                 loginBtn.disabled = false;
                 loginBtn.innerText = "Sign In";
+            }
+        });
+
+        document.getElementById("forgotBtn").addEventListener("click", async () => {
+            const email = document.getElementById("loginEmail").value.trim();
+            if (!email) {
+                loginMsg.className = "mt-4 p-3 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold";
+                loginMsg.innerText = "⚠️ Enter your Email Address above first, then click Forgot Password.";
+                loginMsg.classList.remove("hidden");
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                loginMsg.className = "mt-4 p-3 rounded-lg bg-green-50 text-green-800 text-xs font-bold";
+                loginMsg.innerText = "✅ Password reset link sent to " + email;
+                loginMsg.classList.remove("hidden");
+            } catch (err) {
+                loginMsg.className = "mt-4 p-3 rounded-lg bg-red-50 text-red-700 text-xs font-bold";
+                loginMsg.innerText = "❌ Error: " + err.message;
+                loginMsg.classList.remove("hidden");
             }
         });
 
@@ -191,53 +159,50 @@
             loginBox.classList.add("hidden");
             dashboardBox.classList.remove("hidden");
             document.getElementById("navJoinBtn").classList.add("hidden");
-
             document.getElementById("dashName").innerText = user.name;
-            document.getElementById("dashPhone").innerText = "Mobile: " + user.phone;
+            document.getElementById("dashEmail").innerText = user.email;
+            document.getElementById("dashPhone").value = user.phone;
             document.getElementById("dashSkill").value = user.skill;
             document.getElementById("dashCity").value = user.city;
             document.getElementById("dashExp").value = user.experience || 1;
         }
 
-        // তথ্য আপডেট করা
         document.getElementById("updateForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const updateBtn = document.getElementById("updateBtn");
-            const dashMsg = document.getElementById("dashMsg");
             updateBtn.disabled = true;
             updateBtn.innerText = "Updating...";
-
             try {
-                await updateDoc(doc(db, "workers", currentDocId), {
+                await updateDoc(doc(db, "workers", currentUser.uid), {
+                    phone: document.getElementById("dashPhone").value.trim(),
                     skill: document.getElementById("dashSkill").value.trim(),
                     city: document.getElementById("dashCity").value.trim(),
                     experience: document.getElementById("dashExp").value
                 });
+                const dashMsg = document.getElementById("dashMsg");
                 dashMsg.innerText = "✅ Profile Updated Successfully!";
                 dashMsg.classList.remove("hidden");
-            } catch (err) {
-                alert("Failed to update profile.");
-            }
+            } catch (err) { alert("Failed to update profile."); }
             updateBtn.disabled = false;
             updateBtn.innerText = "Save Changes";
         });
 
-        // প্রোফাইল ডিলিট করা
         document.getElementById("deleteBtn").addEventListener("click", async () => {
             if (confirm("Are you sure you want to permanently delete your profile?")) {
-                await deleteDoc(doc(db, "workers", currentDocId));
-                localStorage.removeItem("sosank_user_id");
-                alert("Profile deleted.");
-                window.location.href = "index.html";
+                try {
+                    await deleteDoc(doc(db, "workers", currentUser.uid));
+                    await deleteUser(currentUser);
+                    localStorage.removeItem("sosank_user_id");
+                    window.location.href = "index.html";
+                } catch (err) { alert("Please logout and sign in again before deleting your account."); }
             }
         });
 
-        // লগআউট
-        document.getElementById("logoutBtn").addEventListener("click", () => {
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await signOut(auth);
             localStorage.removeItem("sosank_user_id");
             window.location.reload();
         });
     </script>
-
 </body>
 </html>
