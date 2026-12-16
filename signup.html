@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Profile - SOSANK</title>
+    <title>Create Verified Profile - SOSANK</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
 
-    <!-- নেভিগেশন -->
     <nav class="bg-white shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="index.html" class="text-2xl font-extrabold text-blue-600">SOSANK</a>
@@ -19,39 +18,39 @@
         </div>
     </nav>
 
-    <!-- রেজিস্ট্রেশন ফর্ম -->
     <main class="flex-1 flex items-center justify-center px-4 py-10">
         <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100 w-full max-w-md">
-            <h1 class="text-2xl font-extrabold text-gray-800 mb-1">Create Free Profile</h1>
-            <p class="text-xs text-gray-500 mb-6">Join SOSANK and get hired directly by owners</p>
+            <h1 class="text-2xl font-extrabold text-gray-800 mb-1">Create Worker Profile</h1>
+            <p class="text-xs text-gray-500 mb-6">Verify your email to activate your profile on SOSANK</p>
 
             <form id="signupForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
-                    <input type="text" id="name" required placeholder="e.g. Ramas Das" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <input type="text" id="name" required placeholder="e.g. Provakar Roy" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (Login ID) *</label>
-                    <input type="tel" id="phone" required placeholder="e.g. 1234567890" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number (For Direct Calls) *</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 6294000530" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Create Password *</label>
-                    <input type="password" id="password" required minlength="4" placeholder="Create a 4 to 8 digit password" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Email Address (For Login & Verification) *</label>
+                    <input type="email" id="email" required placeholder="e.g. name@gmail.com" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Create Password (Min 6 characters) *</label>
+                    <input type="password" id="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
+                </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Your Work / Skill *</label>
                     <select id="skill" required class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-blue-600">
                         <option value="">Select your skill...</option>
-                        <option value="Electrician">Electrician</option>
-                        <option value="Plumber">Plumber</option>
-                        <option value="Driver">Driver</option>
                         <option value="Mechanic">Mechanic</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="Driver">Driver</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Mason / Rajmistri">Mason / Rajmistri</option>
                         <option value="Carpenter">Carpenter</option>
                         <option value="Welder">Welder</option>
-                        <option value="Mason / Rajmistri">Mason / Rajmistri</option>
                         <option value="Painter">Painter</option>
                         <option value="Helper / Labour">Helper / Labour</option>
                         <option value="Home Tuition">Home Tuition</option>
@@ -59,40 +58,32 @@
                         <option value="Cleaner">Cleaner</option>
                         <option value="Water supplier">Water supplier</option>
                         <option value="Farmer">Farmer</option>
-                        <option value="Plumber">Plumber</option>
                         <option value="Laundry">Laundry</option>
-                        
                         <option value="Cook Man">Cook Man</option>
-                    
                     </select>
                 </div>
-
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">City or Village / Pincode *</label>
                     <input type="text" id="city" required placeholder="e.g. Chaprarpar" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Experience (Years)</label>
                     <input type="number" id="experience" placeholder="e.g. 5" min="0" max="50" class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-blue-600">
                 </div>
-
                 <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 transition text-sm shadow">
-                    Register Now
+                    Register & Send Verification Email
                 </button>
             </form>
 
-            <p id="statusMsg" class="text-center text-xs font-semibold mt-4 hidden"></p>
-            <p class="text-center text-xs text-gray-500 mt-5">
-                Already have a profile? <a href="signin.html" class="text-blue-600 font-bold hover:underline">Sign In here</a>
-            </p>
+            <div id="statusBox" class="hidden mt-5 p-4 rounded-xl text-xs font-semibold leading-relaxed"></div>
+            <p class="text-center text-xs text-gray-500 mt-5">Already verified? <a href="signin.html" class="text-blue-600 font-bold hover:underline">Sign In here</a></p>
         </div>
     </main>
 
-    <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBMAZ7QutGTi9J2oYmh7XZYY1N8Eb2z1O8",
@@ -105,60 +96,51 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
 
         const form = document.getElementById("signupForm");
         const submitBtn = document.getElementById("submitBtn");
-        const statusMsg = document.getElementById("statusMsg");
+        const statusBox = document.getElementById("statusBox");
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             submitBtn.disabled = true;
-            submitBtn.innerText = "Checking & Saving...";
+            submitBtn.innerText = "Creating Account...";
+            statusBox.classList.add("hidden");
 
-            const phoneVal = document.getElementById("phone").value.trim();
+            const emailVal = document.getElementById("email").value.trim();
+            const passwordVal = document.getElementById("password").value.trim();
 
             try {
-                // একই নম্বরে আগে প্রোফাইল আছে কি না চেক করা
-                const q = query(collection(db, "workers"), where("phone", "==", phoneVal));
-                const existing = await getDocs(q);
+                const userCred = await createUserWithEmailAndPassword(auth, emailVal, passwordVal);
+                const user = userCred.user;
+                await sendEmailVerification(user);
 
-                if (!existing.empty) {
-                    statusMsg.className = "text-center text-xs font-bold text-amber-600 mt-4";
-                    statusMsg.innerText = "⚠️ This mobile number is already registered! Please Sign In.";
-                    statusMsg.classList.remove("hidden");
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Register Now";
-                    return;
-                }
-
-                const workerData = {
+                await setDoc(doc(db, "workers", user.uid), {
+                    uid: user.uid,
                     name: document.getElementById("name").value.trim(),
-                    phone: phoneVal,
-                    password: document.getElementById("password").value.trim(),
+                    phone: document.getElementById("phone").value.trim(),
+                    email: emailVal,
                     skill: document.getElementById("skill").value,
                     city: document.getElementById("city").value.trim(),
                     experience: document.getElementById("experience").value || "1",
                     createdAt: serverTimestamp()
-                };
+                });
 
-                await addDoc(collection(db, "workers"), workerData);
-                statusMsg.className = "text-center text-sm font-bold text-green-600 mt-4";
-                statusMsg.innerText = "✅ Profile Created! Redirecting to Sign In...";
-                statusMsg.classList.remove("hidden");
-                setTimeout(() => {
-                    window.location.href = "signin.html";
-                }, 1500);
+                await signOut(auth);
+                form.classList.add("hidden");
+                statusBox.className = "mt-4 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs leading-relaxed";
+                statusBox.innerHTML = `<p class="font-extrabold text-sm mb-1">✅ Verification Link Sent!</p><p>We sent a verification link to <strong>${emailVal}</strong>. Open your email (check Spam folder too), click the link, and then <a href="signin.html" class="underline font-bold text-blue-700">Sign In here</a>.</p>`;
+                statusBox.classList.remove("hidden");
             } catch (error) {
-                console.error(error);
-                statusMsg.className = "text-center text-xs font-bold text-red-600 mt-4";
-                statusMsg.innerText = "❌ Error saving profile. Please try again.";
-                statusMsg.classList.remove("hidden");
+                statusBox.className = "mt-4 p-3 rounded-lg bg-red-50 text-red-700 text-xs font-bold";
+                statusBox.innerText = error.code === "auth/email-already-in-use" ? "⚠️ Email already registered! Please Sign In." : "❌ Error: " + error.message;
+                statusBox.classList.remove("hidden");
                 submitBtn.disabled = false;
-                submitBtn.innerText = "Register Now";
+                submitBtn.innerText = "Register & Send Verification Email";
             }
         });
     </script>
-
 </body>
 </html>
